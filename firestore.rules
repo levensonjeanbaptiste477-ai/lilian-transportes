@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Administradores = UIDs listados aqui (Authentication → Usuários → copie o "UID").
+    // Troque COLE_O_UID_AQUI pelo UID real. Para mais de um: ['uid1', 'uid2']
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in ['COLE_O_UID_AQUI'];
+    }
+
+    function textoOk(v, max) {
+      return v is string && v.size() > 0 && v.size() <= max;
+    }
+
+    // Anexo opcional, guardado em Base64 no próprio documento.
+    // 700 KB de arquivo viram ~956.000 caracteres Base64; o limite de 960.000
+    // mantém o documento abaixo de 1 MB junto com os demais campos.
+    // Se enviar um dos campos, os três são obrigatórios.
+    function anexoOk(d) {
+      return !d.keys().hasAny(['arquivoBase64', 'arquivoNome', 'arquivoTipo'])
+        || (d.keys().hasAll(['arquivoBase64', 'arquivoNome', 'arquivoTipo'])
+            && textoOk(d.arquivoBase64, 960000)
+            && textoOk(d.arquivoNome, 150)
+            && d.arquivoTipo in [
+              'application/pdf',
+              'application/msword',
+              'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+              'application/vnd.ms-excel',
+              'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+              'image/jpeg',
+              'image/png'
+            ]);
+    }
+
+    // ---- Vagas e notícias: todos leem, só a TI escreve ----
+    match /vagas/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /noticias/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---- Currículos: qualquer visitante ENVIA, só a TI lê/gerencia ----
+    match /candidaturas/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['vaga','nome','resumo','arquivoBase64','arquivoNome','arquivoTipo','lida','criadaEm'])
+        && request.resource.data.keys().hasAll(['vaga','nome','resumo','lida','criadaEm'])
+        && textoOk(request.resource.data.vaga, 150)
+        && textoOk(request.resource.data.nome, 120)
+        && textoOk(request.resource.data.resumo, 3000)
+        && anexoOk(request.resource.data)
+        && request.resource.data.lida == false
+        && request.resource.data.criadaEm == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ---- Contatos e cotações: qualquer visitante ENVIA, só a TI lê/gerencia ----
+    match /mensagens/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['tipo','email','telefone','assunto','mensagem','cotacao','arquivoBase64','arquivoNome','arquivoTipo','lida','criadaEm'])
+        && request.resource.data.keys().hasAll(['tipo','email','telefone','assunto','mensagem','lida','criadaEm'])
+        && request.resource.data.tipo in ['contato','cotacao']
+        && textoOk(request.resource.data.email, 120)
+        && textoOk(request.resource.data.telefone, 30)
+        && textoOk(request.resource.data.assunto, 60)
+        && textoOk(request.resource.data.mensagem, 3000)
+        && (request.resource.data.get('cotacao', null) == null || request.resource.data.cotacao is map)
+        && anexoOk(request.resource.data)
+        && request.resource.data.lida == false
+        && request.resource.data.criadaEm == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Todo o resto fica bloqueado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
