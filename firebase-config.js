@@ -10,12 +10,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-export const firebaseConfig = {
-  apiKey: "COLE_AQUI_apiKey",
-  authDomain: "COLE_AQUI.firebaseapp.com",
-  projectId: "COLE_AQUI_projectId",
-  messagingSenderId: "COLE_AQUI",
-  appId: "COLE_AQUI"
+const firebaseConfig = {
+  apiKey: "AIzaSyAkuk7cVNXZLuPc5mlzdFyvIch07qdJrgs",
+  authDomain: "lilian-transportes.firebaseapp.com",
+  projectId: "lilian-transportes",
+  messagingSenderId: "970120379402",
+  appId: "1:970120379402:web:1d1c46e6583290c44633f3"
 };
 
 export const configurado = !String(firebaseConfig.apiKey).startsWith("COLE_AQUI");
