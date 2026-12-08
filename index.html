@@ -5,305 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lilian Transportes | Chapecó - SC</title>
 <meta name="description" content="Lilian Transportes — transporte rodoviário de cargas desde 1997. Agronegócio, carga viva, carga seca a granel, carga geral e logística internacional. Chapecó - SC.">
-<style>
-/* =========================================================
-   1. RESET & VARIÁVEIS DE IDENTIDADE VISUAL
-   ========================================================= */
-:root{
-  --vermelho: #E4032E;
-  --vermelho-escuro: #B8021F;
-  --preto: #131520;
-  --preto-2: #1a1d2e;
-  --branco: #FFFFFF;
-  --cinza-claro: #F2F3F5;
-  --cinza-texto: #5B5F6E;
-  --cinza-linha: #E3E4E8;
-  --font-display: 'Arial Narrow', 'Segoe UI Semibold', Arial, sans-serif;
-  --font-body: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --radius: 8px;
-  --sombra: 0 16px 32px -20px rgba(19,21,32,.35);
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:var(--font-body);color:var(--preto);background:var(--branco);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-a{color:inherit;text-decoration:none;}
-img{max-width:100%;display:block;}
-button{font-family:inherit;cursor:pointer;border:none;background:none;}
-ul{list-style:none;}
-:focus-visible{outline:3px solid var(--vermelho);outline-offset:2px;}
-.container{max-width:1200px;margin:0 auto;padding:0 24px;}
-
-/* =========================================================
-   2. ANIMAÇÕES
-   ========================================================= */
-@keyframes fadeInUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
-@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
-.reveal{animation:fadeInUp .7s ease both;}
-.reveal-delay-1{animation-delay:.1s;}
-.reveal-delay-2{animation-delay:.2s;}
-
-/* =========================================================
-   3. HEADER + LOGOTIPO CSS
-   ========================================================= */
-header{background:var(--preto);position:sticky;top:0;z-index:1000;border-bottom:3px solid var(--vermelho);}
-.nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
-.brand{display:flex;align-items:center;gap:14px;}
-.logo-lt{
-  width:52px;height:52px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.logo-lt img{
-  width:100%;height:100%;object-fit:contain;
-}
-.brand-name{font-family:var(--font-display);font-weight:700;color:#fff;font-size:20px;letter-spacing:.02em;line-height:1.1;}
-.brand-name small{display:block;font-family:var(--font-body);font-weight:400;font-size:11px;color:#9a9dae;letter-spacing:.12em;text-transform:uppercase;margin-top:2px;}
-nav.main-nav ul{display:flex;gap:28px;}
-nav.main-nav a{color:#d7d8e0;font-weight:500;font-size:14px;padding:6px 2px;border-bottom:2px solid transparent;transition:.2s;}
-nav.main-nav a:hover{color:#fff;border-color:var(--vermelho);}
-.nav-actions{display:flex;align-items:center;gap:16px;}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;padding:11px 22px;border-radius:5px;transition:.2s;}
-.btn-primary{background:var(--vermelho);color:#fff;box-shadow:0 8px 18px -8px rgba(228,3,46,.6);}
-.btn-primary:hover{background:var(--vermelho-escuro);transform:translateY(-2px);}
-.btn-outline{border:1.5px solid rgba(255,255,255,.35);color:#fff;}
-.btn-outline:hover{border-color:var(--vermelho);color:var(--vermelho);transform:translateY(-2px);}
-.btn-dark{background:var(--preto);color:#fff;}
-.btn-dark:hover{background:var(--preto-2);transform:translateY(-2px);}
-.btn-checklist{background:linear-gradient(135deg,var(--vermelho),var(--vermelho-escuro));color:#fff;font-weight:700;box-shadow:0 8px 20px -8px rgba(228,3,46,.7);}
-.btn-checklist:hover{transform:translateY(-2px) scale(1.02);}
-.btn-bell{
-  position:relative;color:#fff;background:var(--preto-2);border:1px solid rgba(255,255,255,.2);
-  width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:17px;flex-shrink:0;
-}
-.btn-bell:hover{border-color:var(--vermelho);}
-.btn-bell .dot{
-  position:absolute;top:3px;right:3px;width:11px;height:11px;border-radius:50%;
-  background:var(--vermelho);display:none;border:2px solid var(--preto);
-}
-.btn-bell .dot.show{display:block;animation:pulse-dot 1.6s infinite;}
-@keyframes pulse-dot{
-  0%{box-shadow:0 0 0 0 rgba(228,3,46,.6);}
-  70%{box-shadow:0 0 0 8px rgba(228,3,46,0);}
-  100%{box-shadow:0 0 0 0 rgba(228,3,46,0);}
-}
-.burger{display:none;color:#fff;font-size:26px;}
-.mobile-nav{display:none;flex-direction:column;gap:2px;background:var(--preto-2);padding:12px 24px;}
-.mobile-nav.active{display:flex;}
-.mobile-nav a,.mobile-nav button{color:#d7d8e0;padding:10px 0;font-size:15px;text-align:left;}
-
-/* =========================================================
-   4. HERO
-   ========================================================= */
-.hero{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden;}
-.hero-bg{
-  position:absolute;inset:0;
-  background:
-    linear-gradient(100deg, rgba(19,21,32,.93) 20%, rgba(19,21,32,.55) 55%, rgba(228,3,46,.22) 100%),
-    url('new logo lilian.png')
-    center 50%/cover no-repeat;
-  will-change:transform;
-}
-.hero-content{max-width:660px;padding:80px 0;position:relative;z-index:2;}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--vermelho);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px;}
-.eyebrow::before{content:"";width:34px;height:2px;background:var(--vermelho);}
-.hero h1{font-family:var(--font-display);color:#fff;font-weight:700;font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:.01em;margin-bottom:20px;}
-.hero h1 em{font-style:normal;color:var(--vermelho);}
-.hero p{color:#c8c9d4;font-size:16.5px;max-width:540px;margin-bottom:34px;}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
-.btn-lg{padding:15px 30px;font-size:15px;}
-.hero-badges{display:flex;gap:28px;margin-top:50px;padding-top:26px;border-top:1px solid rgba(255,255,255,.15);flex-wrap:wrap;}
-.hero-badge{color:#c8c9d4;font-size:13px;display:flex;align-items:center;gap:8px;}
-.hero-badge b{color:#fff;font-family:var(--font-display);font-size:15px;font-weight:700;}
-
-/* =========================================================
-   5. SEÇÕES GERAIS
-   ========================================================= */
-section{padding:88px 0;}
-.bg-cinza{background:var(--cinza-claro);}
-.section-head{max-width:680px;margin-bottom:48px;}
-.section-eyebrow{color:var(--vermelho);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:block;}
-.section-head h2{font-family:var(--font-display);color:var(--preto);font-weight:700;font-size:clamp(26px,3.2vw,40px);line-height:1.15;}
-.section-head p{color:var(--cinza-texto);font-size:16px;margin-top:14px;}
-
-/* =========================================================
-   6. EMPRESA (sobre)
-   ========================================================= */
-.about-box{background:var(--preto);color:#fff;border-radius:var(--radius);padding:60px;position:relative;overflow:hidden;}
-.about-box::before{content:"";position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;border:2px solid rgba(228,3,46,.35);}
-.about-box::after{content:"";position:absolute;top:-20px;right:-20px;width:220px;height:220px;border-radius:50%;border:2px solid rgba(228,3,46,.2);}
-.about-box p{color:#c8c9d4;font-size:16.5px;max-width:780px;position:relative;z-index:2;margin-bottom:14px;}
-.about-box h2{font-family:var(--font-display);color:#fff;font-size:clamp(24px,3vw,34px);margin-bottom:20px;position:relative;z-index:2;}
-.about-box .section-eyebrow{color:var(--vermelho);}
-
-/* =========================================================
-   7. ATUAÇÃO (serviços)
-   ========================================================= */
-.services-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
-.service-card{background:#fff;border:1px solid var(--cinza-linha);border-radius:var(--radius);padding:28px 22px;transition:.25s;border-top:3px solid var(--preto);}
-.service-card:hover{border-top-color:var(--vermelho);box-shadow:var(--sombra);transform:translateY(-6px);}
-.service-icon{width:46px;height:46px;border-radius:50%;background:var(--preto);color:var(--vermelho);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
-.service-icon svg{width:20px;height:20px;stroke:var(--vermelho);fill:none;}
-.service-card h3{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:8px;}
-.service-card p{color:var(--cinza-texto);font-size:13.5px;}
-
-/* =========================================================
-   8. CLIENTES E PARCEIROS
-   ========================================================= */
-.partners-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-.partner-card{background:#fff;border:1px solid var(--cinza-linha);border-radius:var(--radius);padding:32px;border-left:4px solid var(--vermelho);}
-.partner-card h3{font-family:var(--font-display);font-size:19px;margin-bottom:10px;}
-.partner-card p{color:var(--cinza-texto);font-size:14.5px;}
-.partner-tag{display:inline-block;background:var(--preto);color:var(--vermelho);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:3px;margin-bottom:14px;}
-
-/* =========================================================
-   9. VAGAS / NOTÍCIAS
-   ========================================================= */
-.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-.info-card{background:#fff;border:1px solid var(--cinza-linha);border-radius:var(--radius);overflow:hidden;border-top:3px solid var(--preto);transition:.25s;}
-.info-card:hover{border-top-color:var(--vermelho);box-shadow:var(--sombra);transform:translateY(-4px);}
-.info-card .tag{display:inline-block;background:var(--preto);color:var(--vermelho);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:3px;margin-bottom:14px;}
-.info-card-body{padding:24px;}
-.info-card h3{font-family:var(--font-display);font-size:17px;margin-bottom:8px;}
-.info-card .cidade{color:var(--vermelho);font-size:12.5px;font-weight:600;margin-bottom:8px;display:block;}
-.info-card p{color:var(--cinza-texto);font-size:14px;margin-bottom:16px;white-space:pre-wrap;}
-.info-card .meta{color:#9a9dae;font-size:12px;display:block;margin-bottom:14px;}
-.empty-state{grid-column:1/-1;text-align:center;padding:44px 24px;border:1.5px dashed var(--cinza-linha);border-radius:var(--radius);}
-.empty-state p{color:var(--cinza-texto);font-size:14.5px;}
-
-/* =========================================================
-   10. FALE CONOSCO
-   ========================================================= */
-.contato-box{background:#fff;border:1px solid var(--cinza-linha);border-radius:var(--radius);padding:44px;box-shadow:var(--sombra);}
-.assunto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 32px;}
-.assunto-btn{
-  background:var(--cinza-claro);border:1.5px solid var(--cinza-linha);border-radius:6px;
-  padding:14px 12px;font-size:13.5px;font-weight:600;color:var(--preto);text-align:center;transition:.2s;
-}
-.assunto-btn:hover{border-color:var(--vermelho);color:var(--vermelho);}
-.assunto-btn.active{background:var(--preto);border-color:var(--preto);color:#fff;}
-.privacy-note{color:var(--cinza-texto);font-size:13px;font-style:italic;margin-bottom:8px;text-align:center;}
-.privacy-note strong{color:var(--preto);font-style:normal;}
-
-/* =========================================================
-   11. RODAPÉ
-   ========================================================= */
-.phone-bar{background:var(--vermelho);color:#fff;}
-.phone-bar-inner{display:flex;gap:40px;padding:18px 24px;flex-wrap:wrap;}
-.phone-bar b{display:block;font-family:var(--font-display);font-size:14px;letter-spacing:.04em;}
-.phone-bar span{font-size:13px;color:#ffd9de;}
-footer{background:var(--preto);color:#c5c6d0;padding-top:56px;}
-.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:48px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.08);}
-.footer-brand .brand-name{color:#fff;}
-.footer-brand p{color:#8c8fa0;font-size:14px;margin-top:16px;max-width:280px;}
-.social-row{display:flex;gap:10px;margin-top:22px;}
-.social-row a{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#c5c6d0;transition:.2s;}
-.social-row a:hover{background:var(--vermelho);border-color:var(--vermelho);color:#fff;}
-.social-row svg{width:16px;height:16px;stroke:currentColor;fill:none;}
-footer h5{font-family:var(--font-display);color:#fff;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;}
-footer ul li{margin-bottom:10px;color:#a3a5b3;font-size:14px;}
-footer ul a{color:#a3a5b3;transition:.2s;}
-footer ul a:hover{color:var(--vermelho);}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:12.5px;color:#75778a;flex-wrap:wrap;gap:12px;}
-.footer-bottom .legal{display:flex;gap:22px;flex-wrap:wrap;}
-.footer-bottom a{color:#75778a;}
-.footer-bottom a:hover{color:var(--vermelho);}
-.ti-access{opacity:.5;font-size:12px;}
-.ti-access:hover{opacity:1;}
-
-/* =========================================================
-   12. MODAIS
-   ========================================================= */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(19,21,32,.8);z-index:2000;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease;}
-.modal-overlay.active{display:flex;}
-.modal-box{background:#fff;border-radius:var(--radius);max-width:460px;width:100%;padding:36px 32px;position:relative;border-top:4px solid var(--vermelho);max-height:88vh;overflow-y:auto;animation:fadeInUp .25s ease;}
-.modal-box.wide{max-width:760px;}
-.modal-close{position:absolute;top:16px;right:16px;background:var(--cinza-claro);width:32px;height:32px;border-radius:50%;font-size:16px;color:var(--preto);}
-.modal-box h3{font-family:var(--font-display);font-size:22px;margin-bottom:6px;}
-.modal-box .sub{color:var(--cinza-texto);font-size:14px;margin-bottom:24px;}
-.field{margin-bottom:16px;}
-.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--preto);}
-.field input,.field textarea,.field select{width:100%;padding:11px 13px;border:1.5px solid var(--cinza-linha);border-radius:5px;font-family:inherit;font-size:14.5px;}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--vermelho);outline:none;}
-.error-msg{color:var(--vermelho);font-size:13px;margin-top:8px;display:none;}
-.error-msg.show{display:block;}
-.success-msg{background:#EAF7EC;color:#1e7a34;padding:10px 14px;border-radius:5px;font-size:13.5px;margin-bottom:16px;display:none;}
-.success-msg.show{display:block;}
-
-.checklist-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--cinza-linha);}
-.checklist-item input[type="checkbox"]{width:20px;height:20px;margin-top:2px;accent-color:var(--vermelho);flex-shrink:0;}
-.checklist-item label{font-size:14.5px;color:var(--preto);}
-.checklist-progress{height:8px;background:var(--cinza-linha);border-radius:99px;margin:18px 0 22px;overflow:hidden;}
-.checklist-progress-bar{height:100%;background:var(--vermelho);width:0%;transition:width .25s;}
-
-.admin-tabs{display:flex;gap:8px;margin-bottom:24px;border-bottom:2px solid var(--cinza-linha);flex-wrap:wrap;}
-.admin-tab{padding:10px 16px;font-weight:600;font-size:14px;color:var(--cinza-texto);border-bottom:2px solid transparent;margin-bottom:-2px;}
-.admin-tab.active{color:var(--preto);border-color:var(--vermelho);}
-.admin-panel-header{background:var(--preto);margin:-36px -32px 24px;padding:20px 32px;border-radius:var(--radius) var(--radius) 0 0;display:flex;align-items:center;justify-content:space-between;}
-.admin-panel-header h3{color:#fff;margin:0;}
-.admin-panel-header .logo-lt{width:38px;height:38px;}
-.list-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--cinza-linha);border-radius:5px;margin-bottom:10px;}
-.list-item .del{color:var(--vermelho);font-weight:600;font-size:13px;flex-shrink:0;}
-.list-item .info{font-size:13.5px;}
-.list-item .info small{display:block;color:var(--cinza-texto);}
-
-.vaga-selecionada{
-  background:var(--cinza-claro);border-left:3px solid var(--vermelho);border-radius:4px;
-  padding:10px 14px;font-size:13.5px;margin-bottom:18px;
-}
-.vaga-selecionada b{color:var(--preto);}
-.form-note{color:var(--cinza-texto);font-size:11.5px;margin-top:6px;}
-.note-destaque{
-  background:#FDECEC;border:1.5px solid var(--vermelho);border-left:4px solid var(--vermelho);
-  border-radius:6px;padding:12px 14px;color:var(--preto);font-size:13px;font-weight:600;
-  line-height:1.5;margin:4px 0 18px;
-}
-
-/* =========================================================
-   13. RESPONSIVIDADE
-   ========================================================= */
-@media (max-width:1024px){
-  .services-grid{grid-template-columns:repeat(3,1fr);}
-  .about-box{padding:40px;}
-  .footer-grid{grid-template-columns:1fr 1fr;}
-}
-@media (max-width:960px){
-  nav.main-nav{display:none;}
-  .nav-actions{display:none;}
-  .burger{display:block;}
-  .cards-3{grid-template-columns:1fr;}
-  .partners-grid{grid-template-columns:1fr;}
-  .assunto-grid{grid-template-columns:1fr 1fr;}
-  .phone-bar-inner{gap:20px;}
-}
-@media (max-width:680px){
-  .services-grid{grid-template-columns:1fr 1fr;}
-}
-@media (max-width:480px){
-  .services-grid{grid-template-columns:1fr;}
-  .about-box{padding:26px;}
-  .contato-box{padding:24px;}
-  .assunto-grid{grid-template-columns:1fr;}
-  section{padding:60px 0;}
-  .footer-grid{grid-template-columns:1fr;}
-  .nav-wrap{padding:12px 16px;}
-  .brand-name{font-size:17px;}
-  .logo-lt{width:44px;height:44px;}
-  .modal-box{padding:26px 20px;max-height:92vh;}
-  .modal-box.wide{padding:26px 18px;}
-  .admin-panel-header{margin:-26px -18px 20px;padding:16px 18px;}
-  .hero-badges{gap:18px;}
-  .hero-badge{font-size:12px;}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- =========================================================
-     HEADER
-     ========================================================= -->
+<!-- HEADER -->
 <header>
   <div class="nav-wrap container">
     <div class="brand">
@@ -321,9 +27,6 @@ footer ul a:hover{color:var(--vermelho);}
       </ul>
     </nav>
     <div class="nav-actions">
-      <button class="btn-bell" id="btn-atendimento" title="Painel de Atendimento" aria-label="Painel de Atendimento">
-        🔔<span class="dot" id="atendimento-dot"></span>
-      </button>
       <button class="btn btn-checklist" id="btn-checklist">Checklist</button>
     </div>
     <button class="burger" id="btn-burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
@@ -336,13 +39,10 @@ footer ul a:hover{color:var(--vermelho);}
     <a href="#noticias">Notícias</a>
     <a href="#contato">Contato</a>
     <button id="btn-checklist-mobile">Checklist</button>
-    <button id="btn-atendimento-mobile">🔔 Painel de Atendimento</button>
   </div>
 </header>
 
-<!-- =========================================================
-     HERO
-     ========================================================= -->
+<!-- HERO -->
 <section class="hero" id="inicio">
   <div class="hero-bg" id="hero-bg"></div>
   <div class="container">
@@ -363,10 +63,7 @@ footer ul a:hover{color:var(--vermelho);}
   </div>
 </section>
 
-<!-- =========================================================
-<!-- =========================================================
-     EMPRESA
-     ========================================================= -->
+<!-- EMPRESA -->
 <section class="bg-cinza" id="empresa">
   <div class="container">
     <div class="about-box reveal">
@@ -378,9 +75,7 @@ footer ul a:hover{color:var(--vermelho);}
   </div>
 </section>
 
-<!-- =========================================================
-     ATUAÇÃO (serviços)
-     ========================================================= -->
+<!-- ATUAÇÃO -->
 <section id="atuacao">
   <div class="container">
     <div class="section-head reveal">
@@ -418,9 +113,7 @@ footer ul a:hover{color:var(--vermelho);}
   </div>
 </section>
 
-<!-- =========================================================
-     CLIENTES E PARCEIROS
-     ========================================================= -->
+<!-- CLIENTES E PARCEIROS -->
 <section class="bg-cinza" id="clientes">
   <div class="container">
     <div class="section-head reveal">
@@ -443,9 +136,7 @@ footer ul a:hover{color:var(--vermelho);}
   </div>
 </section>
 
-<!-- =========================================================
-     VAGAS DE EMPREGO (dinâmico via localStorage)
-     ========================================================= -->
+<!-- VAGAS (vêm do Firebase, publicadas pelo painel da TI) -->
 <section id="vagas">
   <div class="container">
     <div class="section-head reveal">
@@ -453,13 +144,12 @@ footer ul a:hover{color:var(--vermelho);}
       <h2>Vagas de Emprego</h2>
       <p>Oportunidades publicadas pela equipe da Lilian Transportes.</p>
     </div>
-    <div class="cards-3" id="vagas-list"></div>
+    <div class="cards-3" id="vagas-list"><div class="empty-state"><p>Carregando vagas...</p></div></div>
+    <p style="margin-top:24px;"><button type="button" class="btn btn-outline" style="color:var(--preto);border-color:var(--cinza-linha);" id="btn-cadastro-geral">Não achou sua vaga? Envie seu currículo mesmo assim</button></p>
   </div>
 </section>
 
-<!-- =========================================================
-     NOTÍCIAS (dinâmico via localStorage)
-     ========================================================= -->
+<!-- NOTÍCIAS (vêm do Firebase) -->
 <section class="bg-cinza" id="noticias">
   <div class="container">
     <div class="section-head reveal">
@@ -467,13 +157,11 @@ footer ul a:hover{color:var(--vermelho);}
       <h2>Notícias e Comunicados</h2>
       <p>Atualizações publicadas pela Lilian Transportes.</p>
     </div>
-    <div class="cards-3" id="noticias-list"></div>
+    <div class="cards-3" id="noticias-list"><div class="empty-state"><p>Carregando notícias...</p></div></div>
   </div>
 </section>
 
-<!-- =========================================================
-     FALE CONOSCO
-     ========================================================= -->
+<!-- FALE CONOSCO / COTAÇÃO -->
 <section id="contato">
   <div class="container">
     <div class="section-head reveal">
@@ -481,9 +169,7 @@ footer ul a:hover{color:var(--vermelho);}
       <h2>Fale Conosco</h2>
       <p>Selecione o assunto do seu contato e envie sua mensagem diretamente para a nossa equipe.</p>
     </div>
-    <form class="contato-box reveal" id="form-contato" action="https://formsubmit.co/levensonjeanbaptiste477@gmail.com" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_subject" value="Novo Contato Enviado pelo Site!">
+    <form class="contato-box reveal" id="form-contato" novalidate>
       <p class="privacy-note">A Lilian Transportes utilizará seus dados pessoais apenas para receber e dar seguimento ao seu contato.</p>
       <p class="success-msg" id="contato-success">Mensagem enviada com sucesso! Em breve entraremos em contato.</p>
       <div class="assunto-grid" id="assunto-grid">
@@ -494,32 +180,63 @@ footer ul a:hover{color:var(--vermelho);}
         <button type="button" class="assunto-btn" data-assunto="Parcerias">Parcerias</button>
         <button type="button" class="assunto-btn" data-assunto="Outros">Outros</button>
       </div>
-      <div class="field">
-        <label for="contato-email">E-mail</label>
-        <input type="email" name="email" id="contato-email" placeholder="seu@email.com" required>
-      </div>
-      <div class="field">
-        <label for="contato-telefone">Telefone (de preferência WhatsApp)</label>
-        <input type="tel" name="telefone" id="contato-telefone" placeholder="(49) 90000-0000" required>
-      </div>
+
+      <!-- campo-isca contra robôs: pessoas não veem nem preenchem -->
+      <input type="text" class="hp" name="website" id="contato-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
       <div class="field">
         <label for="contato-assunto">Assunto selecionado</label>
-        <input type="text" name="assunto" id="contato-assunto" placeholder="Selecione uma opção acima" readonly required>
+        <input type="text" id="contato-assunto" placeholder="Selecione uma opção acima" readonly>
+      </div>
+
+      <div class="cotacao-extra" id="cotacao-extra">
+        <h4>Dados da cotação</h4>
+        <div class="row-2">
+          <div class="field"><label for="cot-origem">Origem (cidade/UF)</label><input type="text" id="cot-origem" maxlength="100" placeholder="Ex: Chapecó - SC"></div>
+          <div class="field"><label for="cot-destino">Destino (cidade/UF)</label><input type="text" id="cot-destino" maxlength="100" placeholder="Ex: Curitiba - PR"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="cot-carga">Tipo de carga</label>
+            <select id="cot-carga">
+              <option value="">Selecione</option>
+              <option>Agronegócio / grãos</option>
+              <option>Carga viva</option>
+              <option>Carga seca a granel</option>
+              <option>Carga geral</option>
+              <option>Internacional (Mercosul)</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field"><label for="cot-volume">Peso / volume estimado</label><input type="text" id="cot-volume" maxlength="100" placeholder="Ex: 28 toneladas"></div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="contato-email">E-mail</label>
+          <input type="email" id="contato-email" maxlength="120" placeholder="seu@email.com" required>
+        </div>
+        <div class="field">
+          <label for="contato-telefone">Telefone (de preferência WhatsApp)</label>
+          <input type="tel" id="contato-telefone" maxlength="30" placeholder="(49) 90000-0000" required>
+        </div>
       </div>
       <div class="field">
         <label for="contato-mensagem">Mensagem</label>
-        <textarea name="mensagem" id="contato-mensagem" rows="4" placeholder="Escreva sua mensagem" required></textarea>
+        <textarea id="contato-mensagem" rows="4" maxlength="3000" placeholder="Escreva sua mensagem" required></textarea>
       </div>
-      <p class="error-msg" id="contato-error">Preencha e-mail, assunto e mensagem.</p>
+      <div class="field">
+        <label for="contato-arquivo">Anexo (opcional — PDF, Word, Excel ou imagem, até 700 KB)</label>
+        <input type="file" id="contato-arquivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
+        <p class="form-note">Tamanho máximo: 700 KB. Se o arquivo for maior, reduza ou comprima antes de enviar.</p>
+      </div>
+      <p class="error-msg" id="contato-error"></p>
       <button type="submit" class="btn btn-primary btn-lg" id="btn-contato-enviar">Enviar Mensagem</button>
-      <p class="form-note" style="text-align:center;margin-top:12px;">💡 Nota: caso precise enviar algum documento ou anexo, mencione na mensagem e responderemos pelo e-mail ou telefone informado.</p>
     </form>
   </div>
 </section>
 
-<!-- =========================================================
-     RODAPÉ
-     ========================================================= -->
+<!-- RODAPÉ -->
 <div class="phone-bar">
   <div class="container phone-bar-inner">
     <div><b>Telefone</b><span>(49) 3329-8918</span></div>
@@ -548,7 +265,6 @@ footer ul a:hover{color:var(--vermelho);}
           </a>
         </div>
       </div>
-
       <div>
         <h5>Navegação</h5>
         <ul>
@@ -559,7 +275,6 @@ footer ul a:hover{color:var(--vermelho);}
           <li><a href="#contato">Contato</a></li>
         </ul>
       </div>
-
       <div>
         <h5>Matriz</h5>
         <ul>
@@ -569,105 +284,34 @@ footer ul a:hover{color:var(--vermelho);}
         </ul>
       </div>
     </div>
-
     <div class="footer-bottom">
       <span>Lilian Transportes Ltda · CNPJ 01.967.524/0001-19 · © 2026 Todos os direitos reservados.</span>
-      <div class="legal">
-        <a href="#" class="ti-access" id="btn-ti-access">Acesso TI</a>
-      </div>
     </div>
   </div>
 </footer>
 
-<!-- =========================================================
-     MODAL: LOGIN TI
-     ========================================================= -->
-<div class="modal-overlay" id="modal-login">
-  <div class="modal-box">
-    <button class="modal-close" data-close="modal-login" aria-label="Fechar">✕</button>
-    <div class="logo-lt" style="margin-bottom:18px;" aria-hidden="true"><img src="lilian-logo.pnj.png" alt="Lilian Transportes"></div>
-    <h3>Acesso Restrito — TI</h3>
-    <p class="sub">Painel administrativo interno. Uso exclusivo da equipe autorizada.</p>
-    <div class="field">
-      <label for="ti-password">Senha de acesso</label>
-      <input type="password" id="ti-password" placeholder="••••••••">
-    </div>
-    <p class="error-msg" id="ti-error">Senha incorreta. Tente novamente.</p>
-    <button class="btn btn-primary btn-lg" style="width:100%;margin-top:8px;" id="btn-ti-submit">Entrar</button>
-  </div>
-</div>
-
-<!-- =========================================================
-     MODAL: PAINEL ADMINISTRATIVO (TI)
-     ========================================================= -->
-<div class="modal-overlay" id="modal-admin">
-  <div class="modal-box wide">
-    <button class="modal-close" data-close="modal-admin" aria-label="Fechar">✕</button>
-    <div class="admin-panel-header">
-      <div class="brand" style="gap:12px;">
-        <div class="logo-lt" aria-hidden="true"><img src="lilian-logo.pnj.png" alt="Lilian Transportes"></div>
-        <h3>Painel Administrativo</h3>
-      </div>
-      <button class="btn btn-primary" id="btn-admin-logout" style="padding:8px 16px;font-size:13px;">Sair</button>
-    </div>
-    <div class="admin-tabs">
-      <button class="admin-tab active" data-tab="tab-atendimento">Atendimento</button>
-      <button class="admin-tab" data-tab="tab-vagas">Cadastrar Vaga</button>
-      <button class="admin-tab" data-tab="tab-noticias">Cadastrar Notícia</button>
-    </div>
-    <p class="success-msg" id="admin-success">Publicado com sucesso.</p>
-    <div class="admin-tab-content" id="tab-atendimento">
-      <p class="sub" style="margin-bottom:16px;">Mensagens recebidas pelo formulário de contato e pelas candidaturas de vagas (armazenadas neste navegador).</p>
-      <div id="admin-atendimento-list"></div>
-    </div>
-    <div class="admin-tab-content" id="tab-vagas" style="display:none;">
-      <div class="field"><label for="vaga-cargo">Cargo</label><input type="text" id="vaga-cargo" placeholder="Ex: Motorista Categoria E"></div>
-      <div class="field"><label for="vaga-cidade">Cidade</label><input type="text" id="vaga-cidade" placeholder="Ex: Chapecó - SC"></div>
-      <div class="field"><label for="vaga-desc">Descrição</label><textarea id="vaga-desc" rows="3" placeholder="Requisitos e responsabilidades da vaga"></textarea></div>
-      <button class="btn btn-primary" id="btn-publicar-vaga">Salvar</button>
-      <div style="margin-top:22px;" id="admin-vagas-list"></div>
-    </div>
-    <div class="admin-tab-content" id="tab-noticias" style="display:none;">
-      <div class="field"><label for="noticia-titulo">Título</label><input type="text" id="noticia-titulo" placeholder="Ex: Lilian Transportes comunica..."></div>
-      <div class="field"><label for="noticia-texto">Texto</label><textarea id="noticia-texto" rows="4" placeholder="Conteúdo da notícia"></textarea></div>
-      <button class="btn btn-primary" id="btn-publicar-noticia">Salvar</button>
-      <div style="margin-top:22px;" id="admin-noticias-list"></div>
-    </div>
-  </div>
-</div>
-
-<!-- =========================================================
-     MODAL: FORMULÁRIO DE CONTRATAÇÃO (candidatura à vaga)
-     ========================================================= -->
+<!-- MODAL: CANDIDATURA -->
 <div class="modal-overlay" id="modal-cadastro">
   <div class="modal-box">
     <button class="modal-close" data-close="modal-cadastro" aria-label="Fechar">✕</button>
     <h3>Cadastrar-se</h3>
     <p class="sub">Preencha seus dados e anexe seu currículo. O envio é feito aqui mesmo, sem sair do site.</p>
-    <p class="success-msg" id="cadastro-success">Inscrição enviada com sucesso!</p>
-    <div class="vaga-selecionada" id="vaga-selecionada-box">Vaga: <b id="vaga-selecionada-nome">Cadastro geral</b></div>
-
-    <!--
-      ENVIO POR E-MAIL via FormSubmit (AJAX): o JavaScript envia os dados e o
-      currículo anexado sem o usuário sair do site.
-    -->
-    <form id="form-candidatura" action="https://formsubmit.co/levensonjeanbaptiste477@gmail.com" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_subject" value="Novo Currículo Enviado pelo Site!">
-      <input type="hidden" name="vaga" id="cad-vaga">
-      <div class="field"><label for="cad-nome">Nome Completo</label><input type="text" name="nome" id="cad-nome" placeholder="Seu nome completo" required></div>
-      <div class="field"><label for="cad-resumo">Resumo Profissional / Sobre Você</label><textarea name="resumo" id="cad-resumo" rows="5" placeholder="Conte um pouco da sua experiência profissional" required></textarea></div>
-      <div class="field"><label for="cad-curriculo">Currículo (PDF ou Word)</label><input type="file" name="attachment" id="cad-curriculo" accept=".pdf,.doc,.docx"></div>
-      <p class="note-destaque">💡 Nota: anexe seu currículo em PDF ou Word (até 5 MB). Ele será enviado junto com os dados acima.</p>
-      <p class="error-msg" id="cadastro-error">Preencha nome completo e resumo profissional.</p>
+    <p class="success-msg" id="cadastro-success">Currículo enviado com sucesso! Em breve entraremos em contato.</p>
+    <div class="vaga-selecionada">Vaga: <b id="vaga-selecionada-nome">Cadastro geral</b></div>
+    <form id="form-candidatura" novalidate>
+      <input type="text" class="hp" id="cad-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" id="cad-vaga">
+      <div class="field"><label for="cad-nome">Nome Completo</label><input type="text" id="cad-nome" maxlength="120" placeholder="Seu nome completo" required></div>
+      <div class="field"><label for="cad-resumo">Resumo Profissional / Sobre Você</label><textarea id="cad-resumo" rows="5" maxlength="3000" placeholder="Conte um pouco da sua experiência profissional" required></textarea></div>
+      <div class="field"><label for="cad-curriculo">Currículo (PDF ou Word, até 700 KB)</label><input type="file" id="cad-curriculo" accept=".pdf,.doc,.docx"></div>
+      <p class="note-destaque">💡 Nota: anexe seu currículo em PDF ou Word (tamanho máximo: 700 KB). Ele será enviado junto com os dados acima.</p>
+      <p class="error-msg" id="cadastro-error"></p>
       <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:8px;" id="btn-cadastro-submit">Enviar Inscrição</button>
     </form>
   </div>
 </div>
 
-<!-- =========================================================
-     MODAL: CHECKLIST DO MOTORISTA
-     ========================================================= -->
+<!-- MODAL: CHECKLIST DO MOTORISTA -->
 <div class="modal-overlay" id="modal-checklist">
   <div class="modal-box">
     <button class="modal-close" data-close="modal-checklist" aria-label="Fechar">✕</button>
@@ -686,388 +330,222 @@ footer ul a:hover{color:var(--vermelho);}
   </div>
 </div>
 
-<script>
-/* =========================================================
-   JAVASCRIPT — Lilian Transportes (Vanilla JS, localStorage)
-   ========================================================= */
-(function(){
-  'use strict';
+<script type="module">
+import { db, configurado } from './firebase-config.js';
+import { collection, addDoc, query, orderBy, onSnapshot, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-  /* Senha em texto puro: apenas demonstração visual, sem backend.
-     Não usar como proteção real de dados sensíveis. */
-  const SENHA_TI = "lilian123";
+const $ = (id) => document.getElementById(id);
+const qsa = (sel) => document.querySelectorAll(sel);
+const openModal  = (id) => $(id).classList.add('active');
+const closeModal = (id) => $(id).classList.remove('active');
+function escapeHtml(str){ const d = document.createElement('div'); d.textContent = str ?? ''; return d.innerHTML; }
+const fmtData = (ts) => ts && ts.toDate ? ts.toDate().toLocaleDateString('pt-BR') : '';
 
-  const $  = (id) => document.getElementById(id);
-  const qsa = (sel) => document.querySelectorAll(sel);
-  const openModal  = (id) => $(id).classList.add('active');
-  const closeModal = (id) => $(id).classList.remove('active');
+const MAX_BYTES = 700 * 1024; // 700 KB (Base64 + campos de texto cabem no limite de 1 MB do documento Firestore)
+const TIPOS_OK = [
+  'application/pdf','application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.ms-excel',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'image/jpeg','image/png'
+];
 
-  const KEY_VAGAS = 'lt_vagas';
-  const KEY_NOTICIAS = 'lt_noticias';
-  const KEY_MENSAGENS = 'lt_mensagens';
-  const readStore  = (key) => JSON.parse(localStorage.getItem(key) || '[]');
-  const writeStore = (key, data) => localStorage.setItem(key, JSON.stringify(data));
-  function escapeHtml(str){ const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
+/* ---------- Menu mobile, parallax, modais ---------- */
+$('btn-burger').addEventListener('click', ()=>{
+  const aberto = $('mobile-nav').classList.toggle('active');
+  $('btn-burger').setAttribute('aria-expanded', aberto);
+});
+qsa('#mobile-nav a').forEach(a => a.addEventListener('click', ()=> $('mobile-nav').classList.remove('active')));
 
-  /* -----------------------------------------------------------
-     PAINEL DE ATENDIMENTO (local, neste navegador)
-     Registra uma cópia da mensagem/candidatura em localStorage
-     para o painel de TI acompanhar em tempo real, com bipe sonoro
-     e bolinha vermelha. O envio de verdade é feito por e-mail
-     através do FormSubmit.
-     ----------------------------------------------------------- */
-  function tocarBip(){
-    try{
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = 880;
-      gain.gain.setValueAtTime(0.15, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(); osc.stop(ctx.currentTime + 0.35);
-    }catch(e){ /* áudio bloqueado pelo navegador até haver interação — sem problema */ }
+const heroBg = $('hero-bg');
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  if(y < window.innerHeight) heroBg.style.transform = `translateY(${y * 0.25}px)`;
+}, {passive:true});
+
+qsa('[data-close]').forEach(btn => btn.addEventListener('click', ()=> closeModal(btn.dataset.close)));
+qsa('.modal-overlay').forEach(ov => ov.addEventListener('click', (e)=>{ if(e.target === ov) ov.classList.remove('active'); }));
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') qsa('.modal-overlay.active').forEach(ov => ov.classList.remove('active')); });
+
+/* ---------- Anexo: valida (700 KB) e converte para Base64 ---------- */
+const EXT_TIPO = {
+  pdf:'application/pdf', doc:'application/msword',
+  docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xls:'application/vnd.ms-excel',
+  xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png'
+};
+function tipoDoArquivo(file){
+  if(TIPOS_OK.includes(file.type)) return file.type;
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  return EXT_TIPO[ext] || file.type; // alguns navegadores deixam o tipo vazio em .doc/.docx
+}
+function lerComoBase64(file){
+  return new Promise((resolve, reject)=>{
+    const leitor = new FileReader();
+    leitor.onload = () => resolve(String(leitor.result).split(',')[1] || ''); // remove o prefixo "data:...;base64,"
+    leitor.onerror = () => reject(new Error('Não foi possível ler o arquivo.'));
+    leitor.readAsDataURL(file);
+  });
+}
+// Retorna {arquivoBase64, arquivoNome, arquivoTipo} ou {} quando não há anexo
+async function prepararArquivo(file){
+  if(!file || !file.size) return {};
+  if(file.size > MAX_BYTES) throw new Error('O arquivo é maior que 700 KB. Reduza o tamanho e tente novamente.');
+  const tipo = tipoDoArquivo(file);
+  if(!TIPOS_OK.includes(tipo)) throw new Error('Tipo de arquivo não permitido. Use PDF, Word, Excel ou imagem.');
+  const arquivoBase64 = await lerComoBase64(file);
+  if(!arquivoBase64) throw new Error('Não foi possível ler o arquivo.');
+  return { arquivoBase64, arquivoNome: file.name.slice(-150), arquivoTipo: tipo };
+}
+
+/* ---------- Vagas e notícias (leitura pública, em tempo real) ---------- */
+function renderVagas(vagas){
+  const el = $('vagas-list');
+  if(!vagas.length){ el.innerHTML = '<div class="empty-state"><p>Nenhuma vaga cadastrada no momento. Volte em breve.</p></div>'; return; }
+  el.innerHTML = vagas.map(v => `
+    <div class="info-card"><div class="info-card-body">
+      <span class="tag">Vaga</span><h3>${escapeHtml(v.cargo)}</h3>
+      <span class="cidade">${escapeHtml(v.cidade)}</span><p>${escapeHtml(v.desc)}</p>
+      <span class="meta">${fmtData(v.criadaEm)}</span>
+      <button type="button" class="btn btn-dark btn-candidatura" data-cargo="${escapeHtml(v.cargo)}">Cadastrar-se</button>
+    </div></div>`).join('');
+  qsa('.btn-candidatura').forEach(btn => btn.addEventListener('click', ()=> abrirCadastro(btn.dataset.cargo)));
+}
+function renderNoticias(noticias){
+  const el = $('noticias-list');
+  if(!noticias.length){ el.innerHTML = '<div class="empty-state"><p>Nenhuma notícia disponível no momento.</p></div>'; return; }
+  el.innerHTML = noticias.map(n => `
+    <div class="info-card"><div class="info-card-body">
+      <span class="tag">Notícia</span><h3>${escapeHtml(n.titulo)}</h3>
+      <p>${escapeHtml(n.texto)}</p><span class="meta">${fmtData(n.criadaEm)}</span>
+    </div></div>`).join('');
+}
+
+if(configurado){
+  const aviso = (id, txt) => { $(id).innerHTML = `<div class="empty-state"><p>${txt}</p></div>`; };
+  onSnapshot(query(collection(db,'vagas'), orderBy('criadaEm','desc')),
+    snap => renderVagas(snap.docs.map(d => ({id:d.id, ...d.data()}))),
+    () => aviso('vagas-list','Não foi possível carregar as vagas agora.'));
+  onSnapshot(query(collection(db,'noticias'), orderBy('criadaEm','desc')),
+    snap => renderNoticias(snap.docs.map(d => ({id:d.id, ...d.data()}))),
+    () => aviso('noticias-list','Não foi possível carregar as notícias agora.'));
+} else {
+  renderVagas([]); renderNoticias([]);
+  console.warn('Firebase não configurado: edite firebase-config.js');
+}
+
+/* ---------- Candidatura ---------- */
+function abrirCadastro(vagaTitulo){
+  $('cadastro-success').classList.remove('show'); $('cadastro-error').classList.remove('show');
+  $('form-candidatura').reset();
+  const titulo = vagaTitulo || 'Cadastro geral';
+  $('vaga-selecionada-nome').textContent = titulo;
+  $('cad-vaga').value = titulo;
+  openModal('modal-cadastro');
+}
+$('btn-cadastro-geral').addEventListener('click', ()=> abrirCadastro(''));
+
+$('form-candidatura').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const erro = $('cadastro-error'), ok = $('cadastro-success'), btn = $('btn-cadastro-submit');
+  erro.classList.remove('show'); ok.classList.remove('show');
+  if($('cad-hp').value) return; // robô
+  const nome = $('cad-nome').value.trim(), resumo = $('cad-resumo').value.trim(), vaga = $('cad-vaga').value.trim() || 'Cadastro geral';
+  if(nome.length < 2 || resumo.length < 2){ erro.textContent = 'Preencha nome completo e resumo profissional.'; erro.classList.add('show'); return; }
+  if(!configurado){ erro.textContent = 'Site ainda não configurado (Firebase).'; erro.classList.add('show'); return; }
+
+  const textoOriginal = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  try{
+    const anexo = await prepararArquivo($('cad-curriculo').files[0]);
+    await addDoc(collection(db,'candidaturas'), { vaga, nome, resumo, ...anexo, lida:false, criadaEm: serverTimestamp() });
+    ok.classList.add('show');
+    $('form-candidatura').reset(); $('cad-vaga').value = vaga;
+    setTimeout(()=> closeModal('modal-cadastro'), 3500);
+  }catch(err){
+    console.error(err);
+    erro.textContent = err.message && !err.code ? err.message : 'Não foi possível enviar agora. Verifique sua conexão e tente novamente.';
+    erro.classList.add('show');
+  }finally{
+    btn.disabled = false; btn.textContent = textoOriginal;
   }
+});
 
-  function registrarMensagem(tipo, dados){
-    const mensagens = readStore(KEY_MENSAGENS);
-    mensagens.unshift({
-      tipo, dados, lida:false,
-      data: new Date().toLocaleString('pt-BR')
+/* ---------- Fale Conosco / Cotação de frete ---------- */
+qsa('.assunto-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    qsa('.assunto-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    $('contato-assunto').value = btn.dataset.assunto;
+    $('cotacao-extra').classList.toggle('show', btn.dataset.assunto === 'Cotação de Frete');
+  });
+});
+
+$('form-contato').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const erro = $('contato-error'), ok = $('contato-success'), btn = $('btn-contato-enviar');
+  erro.classList.remove('show'); ok.classList.remove('show');
+  if($('contato-hp').value) return; // robô
+
+  const assunto = $('contato-assunto').value.trim();
+  const email = $('contato-email').value.trim();
+  const telefone = $('contato-telefone').value.trim();
+  const mensagem = $('contato-mensagem').value.trim();
+  if(!assunto){ erro.textContent = 'Selecione um assunto acima.'; erro.classList.add('show'); return; }
+  if(!$('contato-email').checkValidity() || !email || !telefone || !mensagem){
+    erro.textContent = 'Preencha e-mail válido, telefone e mensagem.'; erro.classList.add('show'); return;
+  }
+  if(!configurado){ erro.textContent = 'Site ainda não configurado (Firebase).'; erro.classList.add('show'); return; }
+
+  const ehCotacao = assunto === 'Cotação de Frete';
+  const cotacao = ehCotacao ? {
+    origem: $('cot-origem').value.trim(), destino: $('cot-destino').value.trim(),
+    carga: $('cot-carga').value, volume: $('cot-volume').value.trim()
+  } : null;
+
+  const textoOriginal = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  try{
+    const anexo = await prepararArquivo($('contato-arquivo').files[0]);
+    await addDoc(collection(db,'mensagens'), {
+      tipo: ehCotacao ? 'cotacao' : 'contato',
+      email, telefone, assunto, mensagem, cotacao, ...anexo,
+      lida:false, criadaEm: serverTimestamp()
     });
-    writeStore(KEY_MENSAGENS, mensagens);
-    atualizarBadgeAtendimento();
-    tocarBip();
+    ok.classList.add('show');
+    $('form-contato').reset();
+    qsa('.assunto-btn').forEach(b=>b.classList.remove('active'));
+    $('cotacao-extra').classList.remove('show');
+  }catch(err){
+    console.error(err);
+    erro.textContent = err.message && !err.code ? err.message : 'Não foi possível enviar agora. Verifique sua conexão e tente novamente.';
+    erro.classList.add('show');
+  }finally{
+    btn.disabled = false; btn.textContent = textoOriginal;
   }
+});
 
-  function atualizarBadgeAtendimento(){
-    const naoLidas = readStore(KEY_MENSAGENS).filter(m => !m.lida).length;
-    $('atendimento-dot').classList.toggle('show', naoLidas > 0);
-  }
+/* ---------- Checklist do motorista ---------- */
+$('btn-checklist').addEventListener('click', ()=> openModal('modal-checklist'));
+$('btn-checklist-mobile').addEventListener('click', ()=>{ $('mobile-nav').classList.remove('active'); openModal('modal-checklist'); });
+const checklistBoxes = () => qsa('#checklist-items input[type="checkbox"]');
+function updateChecklistBar(){
+  const boxes = checklistBoxes();
+  const marcadas = [...boxes].filter(b=>b.checked).length;
+  $('checklist-bar').style.width = (marcadas / boxes.length * 100) + '%';
+}
+checklistBoxes().forEach(b => b.addEventListener('change', updateChecklistBar));
+$('btn-checklist-reset').addEventListener('click', ()=>{ checklistBoxes().forEach(b => b.checked = false); updateChecklistBar(); });
 
-  function renderAtendimento(){
-    const mensagens = readStore(KEY_MENSAGENS);
-    const el = $('admin-atendimento-list');
-    if(mensagens.length === 0){ el.innerHTML = '<p class="empty-state"><p>Nenhuma mensagem recebida ainda.</p></p>'; return; }
-    el.innerHTML = mensagens.map((m,i) => {
-      const linhas = m.tipo === 'contato'
-        ? `E-mail: ${escapeHtml(m.dados.email)}<br>Telefone: ${escapeHtml(m.dados.telefone || '-')}<br>Assunto: ${escapeHtml(m.dados.assunto)}<br>Mensagem: ${escapeHtml(m.dados.mensagem)}`
-        : `Vaga: ${escapeHtml(m.dados.vaga)}<br>Nome: ${escapeHtml(m.dados.nome)}<br>Resumo: ${escapeHtml(m.dados.resumo)}`;
-      return `<div class="list-item" style="align-items:flex-start;flex-direction:column;gap:6px;">
-        <div style="display:flex;justify-content:space-between;width:100%;">
-          <span class="tag" style="margin:0;">${m.tipo === 'contato' ? 'Contato' : 'Candidatura'}</span>
-          <button class="del" data-idx="${i}" data-type="mensagem">Excluir</button>
-        </div>
-        <span class="info" style="font-size:13px;line-height:1.5;">${linhas}<small>${m.data}</small></span>
-      </div>`;
-    }).join('');
-    const mensagensLidas = mensagens.map(m => ({...m, lida:true}));
-    writeStore(KEY_MENSAGENS, mensagensLidas);
-    atualizarBadgeAtendimento();
-  }
-
-  $('btn-atendimento').addEventListener('click', ()=>{
-    openModal('modal-login');
+/* ---------- Animação ao rolar ---------- */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.style.animationPlayState = 'running'; observer.unobserve(entry.target); }
   });
-  $('btn-atendimento-mobile').addEventListener('click', ()=>{
-    $('mobile-nav').classList.remove('active');
-    openModal('modal-login');
-  });
-
-  /* Menu mobile */
-  $('btn-burger').addEventListener('click', ()=>{
-    const expanded = $('mobile-nav').classList.toggle('active');
-    $('btn-burger').setAttribute('aria-expanded', expanded);
-  });
-  qsa('#mobile-nav a').forEach(a => a.addEventListener('click', ()=> $('mobile-nav').classList.remove('active')));
-
-  /* Parallax leve no hero */
-  const heroBg = $('hero-bg');
-  window.addEventListener('scroll', ()=>{
-    const y = window.scrollY;
-    if(y < window.innerHeight) heroBg.style.transform = `translateY(${y * 0.25}px)`;
-  }, {passive:true});
-
-  /* Vagas — público */
-  function renderVagasPublico(){
-    const vagas = readStore(KEY_VAGAS);
-    const el = $('vagas-list');
-    if(vagas.length === 0){ el.innerHTML = '<div class="empty-state"><p>Nenhuma vaga cadastrada no momento. Volte em breve.</p></div>'; return; }
-    el.innerHTML = vagas.map(v => `
-      <div class="info-card"><div class="info-card-body">
-        <span class="tag">Vaga</span><h3>${escapeHtml(v.cargo)}</h3>
-        <span class="cidade">${escapeHtml(v.cidade)}</span><p>${escapeHtml(v.desc)}</p>
-        <span class="meta">${v.data}</span>
-        <button type="button" class="btn btn-dark btn-candidatura" data-cargo="${escapeHtml(v.cargo)}">Cadastrar-se</button>
-      </div></div>`).join('');
-    qsa('.btn-candidatura').forEach(btn => btn.addEventListener('click', ()=> abrirCadastro(btn.dataset.cargo)));
-  }
-
-  /* Notícias — público */
-  function renderNoticiasPublico(){
-    const noticias = readStore(KEY_NOTICIAS);
-    const el = $('noticias-list');
-    if(noticias.length === 0){ el.innerHTML = '<div class="empty-state"><p>Nenhuma notícia disponível no momento.</p></div>'; return; }
-    el.innerHTML = noticias.map(n => `
-      <div class="info-card"><div class="info-card-body">
-        <span class="tag">Notícia</span><h3>${escapeHtml(n.titulo)}</h3>
-        <p>${escapeHtml(n.texto)}</p><span class="meta">${n.data}</span>
-      </div></div>`).join('');
-  }
-
-  /* Listas do painel admin */
-  function renderAdminLists(){
-    const vagas = readStore(KEY_VAGAS);
-    $('admin-vagas-list').innerHTML = vagas.map((v,i) => `
-      <div class="list-item"><span class="info">${escapeHtml(v.cargo)} — ${escapeHtml(v.cidade)}<small>${v.data}</small></span>
-      <span style="display:flex;gap:8px;flex-shrink:0;">
-        <button class="edit" data-idx="${i}" data-type="vaga" style="color:var(--preto);font-weight:600;font-size:13px;">Editar</button>
-        <button class="del" data-idx="${i}" data-type="vaga">Excluir</button>
-      </span></div>`).join('') || '<p class="empty-state"><p>Nenhuma vaga cadastrada.</p></p>';
-    const noticias = readStore(KEY_NOTICIAS);
-    $('admin-noticias-list').innerHTML = noticias.map((n,i) => `
-      <div class="list-item"><span class="info">${escapeHtml(n.titulo)}<small>${n.data}</small></span>
-      <span style="display:flex;gap:8px;flex-shrink:0;">
-        <button class="edit" data-idx="${i}" data-type="noticia" style="color:var(--preto);font-weight:600;font-size:13px;">Editar</button>
-        <button class="del" data-idx="${i}" data-type="noticia">Excluir</button>
-      </span></div>`).join('') || '<p class="empty-state"><p>Nenhuma notícia cadastrada.</p></p>';
-  }
-
-  function renderAll(){ renderVagasPublico(); renderNoticiasPublico(); renderAdminLists(); }
-  renderAll();
-  atualizarBadgeAtendimento();
-  window.addEventListener('storage', (e)=>{
-    if([KEY_VAGAS, KEY_NOTICIAS].includes(e.key)) renderAll();
-    if(e.key === KEY_MENSAGENS) atualizarBadgeAtendimento();
-  });
-
-  /* Modais */
-  qsa('[data-close]').forEach(btn => btn.addEventListener('click', ()=> closeModal(btn.dataset.close)));
-  qsa('.modal-overlay').forEach(ov => ov.addEventListener('click', (e)=>{ if(e.target === ov) ov.classList.remove('active'); }));
-  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') qsa('.modal-overlay.active').forEach(ov => ov.classList.remove('active')); });
-
-  /* Acesso TI */
-  $('btn-ti-access').addEventListener('click', (e)=>{ e.preventDefault(); openModal('modal-login'); });
-  $('btn-ti-submit').addEventListener('click', ()=>{
-    if($('ti-password').value === SENHA_TI){
-      closeModal('modal-login'); $('ti-password').value = ''; $('ti-error').classList.remove('show');
-      renderAdminLists(); renderAtendimento(); openModal('modal-admin');
-    } else { $('ti-error').classList.add('show'); }
-  });
-  $('ti-password').addEventListener('keydown', (e)=>{ if(e.key === 'Enter') $('btn-ti-submit').click(); });
-  $('btn-admin-logout').addEventListener('click', ()=>{
-    closeModal('modal-admin');
-    editandoVagaIdx = null; editandoNoticiaIdx = null;
-    $('btn-publicar-vaga').textContent = 'Salvar';
-    $('btn-publicar-noticia').textContent = 'Salvar';
-    $('vaga-cargo').value=''; $('vaga-cidade').value=''; $('vaga-desc').value='';
-    $('noticia-titulo').value=''; $('noticia-texto').value='';
-  });
-
-  qsa('.admin-tab').forEach(tab=>{
-    tab.addEventListener('click', ()=>{
-      qsa('.admin-tab').forEach(t=>t.classList.remove('active'));
-      qsa('.admin-tab-content').forEach(c=>c.style.display='none');
-      tab.classList.add('active'); $(tab.dataset.tab).style.display='block';
-      if(tab.dataset.tab === 'tab-atendimento') renderAtendimento();
-    });
-  });
-  function showAdminSuccess(){ const el = $('admin-success'); el.classList.add('show'); setTimeout(()=> el.classList.remove('show'), 2200); }
-
-  /* Edição de vagas e notícias já publicadas */
-  let editandoVagaIdx = null;
-  let editandoNoticiaIdx = null;
-
-  $('btn-publicar-vaga').addEventListener('click', ()=>{
-    const cargo = $('vaga-cargo').value.trim(), cidade = $('vaga-cidade').value.trim(), desc = $('vaga-desc').value.trim();
-    if(!cargo || !cidade || !desc) return;
-    const vagas = readStore(KEY_VAGAS);
-    if(editandoVagaIdx !== null){
-      vagas[editandoVagaIdx] = {...vagas[editandoVagaIdx], cargo, cidade, desc};
-      editandoVagaIdx = null;
-      $('btn-publicar-vaga').textContent = 'Salvar';
-    } else {
-      vagas.unshift({cargo, cidade, desc, data: new Date().toLocaleDateString('pt-BR')});
-    }
-    writeStore(KEY_VAGAS, vagas);
-    $('vaga-cargo').value=''; $('vaga-cidade').value=''; $('vaga-desc').value='';
-    renderAll(); showAdminSuccess();
-  });
-
-  $('btn-publicar-noticia').addEventListener('click', ()=>{
-    const titulo = $('noticia-titulo').value.trim(), texto = $('noticia-texto').value.trim();
-    if(!titulo || !texto) return;
-    const noticias = readStore(KEY_NOTICIAS);
-    if(editandoNoticiaIdx !== null){
-      noticias[editandoNoticiaIdx] = {...noticias[editandoNoticiaIdx], titulo, texto};
-      editandoNoticiaIdx = null;
-      $('btn-publicar-noticia').textContent = 'Salvar';
-    } else {
-      noticias.unshift({titulo, texto, data: new Date().toLocaleDateString('pt-BR')});
-    }
-    writeStore(KEY_NOTICIAS, noticias);
-    $('noticia-titulo').value=''; $('noticia-texto').value='';
-    renderAll(); showAdminSuccess();
-  });
-
-  document.addEventListener('click', (e)=>{
-    if(e.target.classList.contains('edit')){
-      const idx = +e.target.dataset.idx, type = e.target.dataset.type;
-      if(type === 'vaga'){
-        const v = readStore(KEY_VAGAS)[idx];
-        $('vaga-cargo').value = v.cargo; $('vaga-cidade').value = v.cidade; $('vaga-desc').value = v.desc;
-        editandoVagaIdx = idx;
-        $('btn-publicar-vaga').textContent = 'Salvar Alterações';
-        qsa('.admin-tab').forEach(t=>t.classList.remove('active'));
-        qsa('.admin-tab-content').forEach(c=>c.style.display='none');
-        document.querySelector('[data-tab="tab-vagas"]').classList.add('active');
-        $('tab-vagas').style.display = 'block';
-        $('vaga-cargo').scrollIntoView({behavior:'smooth', block:'center'});
-      }
-      if(type === 'noticia'){
-        const n = readStore(KEY_NOTICIAS)[idx];
-        $('noticia-titulo').value = n.titulo; $('noticia-texto').value = n.texto;
-        editandoNoticiaIdx = idx;
-        $('btn-publicar-noticia').textContent = 'Salvar Alterações';
-        qsa('.admin-tab').forEach(t=>t.classList.remove('active'));
-        qsa('.admin-tab-content').forEach(c=>c.style.display='none');
-        document.querySelector('[data-tab="tab-noticias"]').classList.add('active');
-        $('tab-noticias').style.display = 'block';
-        $('noticia-titulo').scrollIntoView({behavior:'smooth', block:'center'});
-      }
-    }
-  });
-
-  document.addEventListener('click', (e)=>{
-    if(e.target.classList.contains('del')){
-      const idx = +e.target.dataset.idx, type = e.target.dataset.type;
-      if(type === 'vaga'){ const d = readStore(KEY_VAGAS); d.splice(idx,1); writeStore(KEY_VAGAS,d); renderAll(); }
-      if(type === 'noticia'){ const d = readStore(KEY_NOTICIAS); d.splice(idx,1); writeStore(KEY_NOTICIAS,d); renderAll(); }
-      if(type === 'mensagem'){ const d = readStore(KEY_MENSAGENS); d.splice(idx,1); writeStore(KEY_MENSAGENS,d); renderAtendimento(); }
-    }
-  });
-
-  /* Formulário de Contratação (vagas) — Nome + Resumo Profissional */
-  function abrirCadastro(vagaTitulo){
-    $('cadastro-success').classList.remove('show'); $('cadastro-error').classList.remove('show');
-    $('form-candidatura').reset();
-    const titulo = vagaTitulo || 'Cadastro geral';
-    $('vaga-selecionada-nome').textContent = titulo;
-    $('cad-vaga').value = titulo;
-    openModal('modal-cadastro');
-  }
-
-  $('form-candidatura').addEventListener('submit', (e)=>{
-    e.preventDefault();
-    const form = e.target;
-    if(!form.checkValidity()){ form.reportValidity(); return; }
-
-    const vaga = $('cad-vaga').value.trim();
-    const nome = $('cad-nome').value.trim();
-    const resumo = $('cad-resumo').value.trim();
-
-    /* Envio ao FormSubmit via AJAX (endpoint /ajax/): o e-mail com o currículo
-       anexado é enviado sem o usuário sair do site. */
-    const btn = $('btn-cadastro-submit');
-    const textoOriginal = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Enviando...';
-    $('cadastro-error').classList.remove('show');
-    $('cadastro-success').classList.remove('show');
-
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    })
-    .then(res => res.json().then(data => ({ok: res.ok, data})))
-    .then(({ok, data}) => {
-      if(!ok || data.success === 'false' || data.success === false) throw new Error(data.message || 'Falha no envio');
-      registrarMensagem('candidatura', {vaga, nome, resumo});
-      $('cadastro-success').textContent = 'Currículo enviado com sucesso! Em breve entraremos em contato.';
-      $('cadastro-success').classList.add('show');
-      form.reset();
-      $('cad-vaga').value = vaga;
-      setTimeout(()=> closeModal('modal-cadastro'), 3000);
-    })
-    .catch(() => {
-      $('cadastro-error').textContent = 'Não foi possível enviar agora. Verifique sua conexão e tente novamente.';
-      $('cadastro-error').classList.add('show');
-    })
-    .finally(() => {
-      btn.disabled = false; btn.textContent = textoOriginal;
-    });
-  });
-
-  /* Fale Conosco — seleção de assunto preenche o campo automaticamente */
-  qsa('.assunto-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      qsa('.assunto-btn').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      $('contato-assunto').value = btn.dataset.assunto;
-    });
-  });
-
-  $('form-contato').addEventListener('submit', (e)=>{
-    e.preventDefault();
-    const form = e.target;
-    if(!form.checkValidity()){ form.reportValidity(); return; }
-
-    const assunto = $('contato-assunto').value.trim();
-    const emailCliente = $('contato-email').value.trim();
-    const telefone = $('contato-telefone').value.trim();
-    const mensagem = $('contato-mensagem').value.trim();
-
-    /* Envio por e-mail via FormSubmit (AJAX), sem sair do site. */
-    const btn = $('btn-contato-enviar');
-    const textoOriginal = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Enviando...';
-    $('contato-error').classList.remove('show');
-    $('contato-success').classList.remove('show');
-
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    })
-    .then(res => res.json().then(data => ({ok: res.ok, data})))
-    .then(({ok, data}) => {
-      if(!ok || data.success === 'false' || data.success === false) throw new Error(data.message || 'Falha no envio');
-      registrarMensagem('contato', {email: emailCliente, telefone, assunto, mensagem});
-      $('contato-success').classList.add('show');
-      form.reset();
-      qsa('.assunto-btn').forEach(b=>b.classList.remove('active'));
-    })
-    .catch(() => {
-      $('contato-error').textContent = 'Não foi possível enviar agora. Verifique sua conexão e tente novamente.';
-      $('contato-error').classList.add('show');
-    })
-    .finally(() => {
-      btn.disabled = false; btn.textContent = textoOriginal;
-    });
-  });
-
-  /* Checklist do motorista */
-  $('btn-checklist').addEventListener('click', ()=> openModal('modal-checklist'));
-  $('btn-checklist-mobile').addEventListener('click', ()=>{ $('mobile-nav').classList.remove('active'); openModal('modal-checklist'); });
-  const checklistBoxes = () => qsa('#checklist-items input[type="checkbox"]');
-  function updateChecklistBar(){
-    const boxes = checklistBoxes();
-    const checked = [...boxes].filter(b=>b.checked).length;
-    $('checklist-bar').style.width = (checked / boxes.length * 100) + '%';
-  }
-  checklistBoxes().forEach(b => b.addEventListener('change', updateChecklistBar));
-  $('btn-checklist-reset').addEventListener('click', ()=>{ checklistBoxes().forEach(b => b.checked = false); updateChecklistBar(); });
-
-  /* Reveal ao rolar */
-  const observer = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){ entry.target.style.animationPlayState = 'running'; observer.unobserve(entry.target); }
-    });
-  }, {threshold:0.15});
-  qsa('.reveal').forEach(el=>{ el.style.animationPlayState = 'paused'; observer.observe(el); });
-})();
+}, {threshold:0.15});
+qsa('.reveal').forEach(el=>{ el.style.animationPlayState = 'paused'; observer.observe(el); });
 </script>
-
 </body>
 </html>
