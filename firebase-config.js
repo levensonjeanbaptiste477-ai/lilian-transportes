@@ -10,8 +10,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAkuk7cVNXZLuPc5mlzdFyvIch07qdJrgs",
+export const firebaseConfig = {
+  apiKey: "AIzaSyAkuk7cVNXZLuPc5mlzdFyvIchO7qdJrgs",
   authDomain: "lilian-transportes.firebaseapp.com",
   projectId: "lilian-transportes",
   messagingSenderId: "970120379402",
