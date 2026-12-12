@@ -188,13 +188,23 @@ $('form-login').addEventListener('submit', async (e)=>{
     await signInWithEmailAndPassword(auth, $('login-email').value.trim(), $('login-senha').value);
     $('login-senha').value = '';
   }catch(err){
+    console.error('Erro de login:', err.code, err.message);
     const msgs = {
       'auth/invalid-credential':'E-mail ou senha incorretos.',
+      'auth/wrong-password':'E-mail ou senha incorretos.',
+      'auth/user-not-found':'E-mail ou senha incorretos.',
       'auth/invalid-email':'E-mail inválido.',
+      'auth/user-disabled':'Este usuário está desativado no Firebase.',
       'auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos e tente de novo.',
-      'auth/network-request-failed':'Sem conexão. Tente novamente.'
+      'auth/network-request-failed':'Sem conexão. Tente novamente.',
+      'auth/operation-not-allowed':'O login por e-mail/senha não está ativado no Firebase (Authentication → Método de login).',
+      'auth/configuration-not-found':'O Authentication ainda não foi iniciado no Firebase (clique em "Primeiros passos" e ative E-mail/senha).',
+      'auth/invalid-api-key':'A apiKey em firebase-config.js está incorreta.',
+      'auth/api-key-not-valid.-please-pass-a-valid-api-key.':'A apiKey em firebase-config.js está incorreta.',
+      'auth/app-not-authorized':'Este domínio/chave não está autorizado no Firebase.',
+      'auth/unauthorized-domain':'Este domínio não está autorizado (Authentication → Configurações → Domínios autorizados).'
     };
-    erro.textContent = msgs[err.code] || 'Não foi possível entrar. Verifique os dados.';
+    erro.textContent = (msgs[err.code] || 'Não foi possível entrar.') + ' [' + (err.code || err.message) + ']';
     erro.classList.add('show');
   }finally{
     btn.disabled = false; btn.textContent = 'Entrar';
