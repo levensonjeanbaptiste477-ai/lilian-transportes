@@ -6,7 +6,7 @@ service cloud.firestore {
     // Troque COLE_O_UID_AQUI pelo UID real. Para mais de um: ['uid1', 'uid2']
     function isAdmin() {
       return request.auth != null
-        && request.auth.uid in ['U6SMM0jD5mVok9fFBZtDvGh0IXn1'];
+        && request.auth.uid in ['VZRCIDltZOMfbSK2MfRqaVf2f912'];
     }
 
     function textoOk(v, max) {
